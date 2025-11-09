@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+
+const organizationSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    code: { type: String, required: true, unique: true, index: true },
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+  },
+  { timestamps: true }
+);
+
+export const Organization = mongoose.model('Organization', organizationSchema);
